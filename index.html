@@ -1,11 +1,148 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Price Action BTC ETH</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Action BTC ETH</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:16px;
+  background:#0b1020;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px;
+  background:#151e32;
+  border-radius:14px;
+  margin-bottom:18px;
+}
+h1{font-size:23px;margin:0 0 8px}
+h2{font-size:19px}
+.muted{color:#9ca9bf;font-size:13px}
+.card{
+  background:#151e32;
+  border:1px solid #293650;
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:15px;
+}
+.price{
+  font-size:22px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.buttons{
+  display:flex;
+  gap:8px;
+  margin:14px 0;
+}
+button{
+  flex:1;
+  padding:11px 5px;
+  border:1px solid #40516e;
+  border-radius:8px;
+  background:#202c43;
+  color:white;
+  font-weight:bold;
+}
+button.active{
+  background:#2563eb;
+  border-color:#2563eb;
+}
+.status{
+  padding:12px;
+  background:#332b19;
+  color:#facc75;
+  border-radius:8px;
+  font-size:13px;
+}
+.signal{
+  padding:12px;
+  background:#202c43;
+  border-radius:8px;
+  margin-top:10px;
+}
+footer{
+  text-align:center;
+  color:#9ca9bf;
+  font-size:12px;
+  padding:20px 0;
+}
+</style>
 </head>
 <body>
-  <h1>BTC/ETH Dashboard</h1>
+
+<header>
+<h1>Price Action BTC/ETH</h1>
+<div class="muted">Tableau de bord de surveillance</div>
+</header>
+
+<div class="card">
+<h2>Bitcoin (BTC)</h2>
+<div class="price">BTC / USDT</div>
+<div class="muted">Cours : non disponible</div>
+<div class="buttons">
+<button class="active" onclick="timeframe(this,'BTC','1 min')">1 min</button>
+<button onclick="timeframe(this,'BTC','5 min')">5 min</button>
+<button onclick="timeframe(this,'BTC','15 min')">15 min</button>
+</div>
+<div id="BTC" class="status">Données non connectées</div>
+<div class="signal">
+<strong>Signal LONG / SHORT</strong>
+<p class="muted">En attente des données de marché.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Ethereum (ETH)</h2>
+<div class="price">ETH / USDT</div>
+<div class="muted">Cours : non disponible</div>
+<div class="buttons">
+<button class="active" onclick="timeframe(this,'ETH','1 min')">1 min</button>
+<button onclick="timeframe(this,'ETH','5 min')">5 min</button>
+<button onclick="timeframe(this,'ETH','15 min')">15 min</button>
+</div>
+<div id="ETH" class="status">Données non connectées</div>
+<div class="signal">
+<strong>Signal LONG / SHORT</strong>
+<p class="muted">En attente des données de marché.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Analyse Price Action</h2>
+<div class="signal">Cassures : en attente</div>
+<div class="signal">Supports et résistances : en attente</div>
+<div class="signal">Balayages de liquidité : en attente</div>
+<div class="signal">Changements de structure : en attente</div>
+</div>
+
+<div class="card">
+<h2>Historique des signaux</h2>
+<p class="muted">Aucun signal enregistré.</p>
+</div>
+
+<div class="status">
+Mode lecture seule : aucun ordre automatique.
+</div>
+
+<footer>Price Action BTC/ETH - Version 1.0</footer>
+
+<script>
+function timeframe(button,id,value){
+  const parent=button.parentElement;
+  parent.querySelectorAll('button').forEach(b=>{
+    b.classList.remove('active');
+  });
+  button.classList.add('active');
+  document.getElementById(id).textContent=
+    'Unité sélectionnée : '+value+
+    ' | Données non connectées';
+}
+</script>
+
 </body>
 </html>
